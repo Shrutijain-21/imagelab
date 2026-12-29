@@ -68,6 +68,8 @@ from app.operators.filtering.pyramid_up import PyramidUp
 from app.operators.filtering.sharpen import Sharpen
 from app.operators.filtering.stylization import Stylization
 from app.operators.filtering.unsharp_mask import UnsharpMask
+from app.operators.frequency.dft_spectrum import DftSpectrum
+from app.operators.frequency.frequency_filter import FrequencyFilter
 from app.operators.geometric.affine_image import AffineImage
 from app.operators.geometric.crop_image import CropImage
 from app.operators.geometric.perspective_transform import PerspectiveTransform
@@ -207,6 +209,9 @@ OPERATOR_REGISTRY: dict[str, type[BaseOperator]] = {
     "segmentation_meanshift": MeanShiftSegmentation,
     "laplacian": FilteringLaplacian,
     "arithmetic_addweighted": ArithmeticAddWeighted,
+    # Frequency Domain
+    "frequency_dftspectrum": DftSpectrum,
+    "frequency_filter": FrequencyFilter,
 }
 
 # Deliberate legacy alias table for backward compatibility with saved pipelines
